@@ -10,9 +10,9 @@ cd "$(dirname "$0")"
 : "${GH_REPO:?set GH_REPO=owner/repo dulu}"
 
 python3 tools/build_single.py
-mkdir -p dist
-cp -f wuxia-spirits.html dist/index.html
-touch dist/.nojekyll
+mkdir -p docs
+cp -f wuxia-spirits.html docs/index.html
+touch docs/.nojekyll
 
 git init -q
 git checkout -B main 2>/dev/null || git checkout main 2>/dev/null || true
@@ -32,6 +32,6 @@ curl -fsSL \
   -H "Accept: application/vnd.github+json" \
   -X POST \
   "https://api.github.com/repos/${GH_REPO}/pages" \
-  -d '{"source":{"branch":"main","path":"/dist"}}' >/dev/null 2>&1 || true
+  -d '{"source":{"branch":"main","path":"/docs"}}' >/dev/null 2>&1 || true
 
 echo "Live: https://${GH_REPO%%/*}.github.io/${GH_REPO#*/}/"

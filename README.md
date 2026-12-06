@@ -56,9 +56,9 @@ runtime ke `assetUrl()` agar tetap berjalan saat semua file masuk satu HTML.
 
 ### Deploy ke GitHub Pages
 
-File deploy ada di `dist/index.html` (salinan dari `wuxia-spirits.html`).
+File deploy ada di `docs/index.html` (salinan dari `wuxia-spirits.html`).
 Skrip `deploy.sh` membangun ulang, mengcommit, push ke `main`, lalu mengaktifkan
-Pages dari folder `/dist`:
+Pages dari folder `/docs`:
 
 ```bash
 cd wuxia
