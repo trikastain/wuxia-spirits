@@ -50,9 +50,23 @@ cd wuxia
 python3 tools/build_single.py
 ```
 
-Hasil: `../wuxia-spirits.html` (±2,6 MB) — bisa dibuka langsung atau diupload
+Hasil: `wuxia-spirits.html` (±2,6 MB) — bisa dibuka langsung atau diupload
 ke tiiny.host/Netlify/GitHub Pages. Skrip build juga mem-patch path aset
 runtime ke `assetUrl()` agar tetap berjalan saat semua file masuk satu HTML.
+
+### Deploy ke GitHub Pages
+
+File deploy ada di `dist/index.html` (salinan dari `wuxia-spirits.html`).
+Skrip `deploy.sh` membangun ulang, mengcommit, push ke `main`, lalu mengaktifkan
+Pages dari folder `/dist`:
+
+```bash
+cd wuxia
+GITHUB_TOKEN=... GH_REPO=username/wuxia-spirits ./deploy.sh
+```
+
+`GITHUB_TOKEN` bisa classic token dengan scope `repo` (dan `pages` kalau
+diperlukan). Hasilnya: `https://username.github.io/wuxia-spirits/`.
 
 Untuk mengembangkan lokal, gunakan `index.html` + folder `assets/` (server
 statis lebih andal untuk audio):
