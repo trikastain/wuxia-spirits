@@ -1,0 +1,7 @@
+# Sumber frame sprite (regenerasi asset) — tidak perlu di repo deploy
+assets_src/
+tools/__pycache__/
+__pycache__/
+*.pyc
+.DS_Store
+*.log

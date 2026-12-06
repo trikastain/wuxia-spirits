@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Wuxia Spirits — Dunia Lima Elemen</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230d1116%27/%3E%3Cpath d=%27M32 10l5 12 13 2-10 9 3 13-12-6-12 6 3-13-10-9 13-2z%27 fill=%27%23d8b46a%27/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="world" width="960" height="640"></canvas>
+  <div id="fade" class="fade"></div>
+
+  <!-- ===================== TITLE ===================== -->
+  <section class="screen active" id="scr-title">
+    <div class="title-shade"></div>
+    <div class="title-block">
+      <div class="seal">WS</div>
+      <div class="kicker">SEJARAH LIMA ELEMEN</div>
+      <h1>WUXIA <span>SPIRITS</span></h1>
+      <p class="subtitle">Roh-roh kecil. Lima elemen. Satu ngarai yang menunggu.</p>
+      <div class="menu">
+        <button class="btn primary big" data-action="new">Mulai Perjalanan</button>
+        <button class="btn big" data-action="continue" id="btn-continue">Lanjutkan</button>
+        <button class="btn" data-action="credits">Kredit</button>
+      </div>
+      <p class="foot">Monster roh bergaya Pokémon · bermain murni di browser</p>
+      <div class="title-actions">
+        <button class="linkbtn" data-action="mute">Suara: Nyala</button>
+        <span class="dot">•</span>
+        <span class="muted small">Arsip: OpenGameArt · Wikimedia Commons</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROLOGUE ===================== -->
+  <section class="screen" id="scr-prologue">
+    <div class="dialogue">
+      <div class="speaker" id="pro-speaker">Narator</div>
+      <p id="pro-text"></p>
+      <div class="dialogue-foot">
+        <span class="hint">Klik atau tekan Space untuk lanjut</span>
+        <button class="btn small" id="pro-next">Lanjut</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STARTER ===================== -->
+  <section class="screen" id="scr-starter">
+    <div class="panel wide">
+      <div class="kicker">PILIH ROH PERTAMAMU</div>
+      <h2>Siapa yang menyatu denganmu?</h2>
+      <p class="muted">Setiap roh membawa elemen berbeda. Kau hanya bisa memegang satu untuk memulai — tetapi akan banyak yang menginginkan kau.</p>
+      <div class="starter-row" id="starter-row"></div>
+    </div>
+  </section>
+
+  <!-- ===================== MAP ===================== -->
+  <section class="screen" id="scr-map">
+    <div class="topbar">
+      <div class="brand">WUXIA <span>SPIRITS</span></div>
+      <div class="topbar-right">
+        <span id="map-progress" class="muted small"></span>
+        <button class="btn tiny" data-action="pmenu">Tim &amp; Pokédex</button>
+        <button class="btn tiny" data-action="save">Simpan</button>
+        <button class="btn tiny" data-action="mute">Suara: Nyala</button>
+      </div>
+    </div>
+    <div class="map-panel" id="map-panel">
+      <div class="map-kicker" id="map-kicker">Wilayah</div>
+      <h3 id="map-name">—</h3>
+      <p id="map-desc">—</p>
+      <div id="map-roster"></div>
+      <div class="map-meta" id="map-meta"></div>
+      <div class="map-actions">
+        <button class="btn primary" id="map-enter">Masuk</button>
+        <button class="btn" id="map-back">Keluar</button>
+      </div>
+      <div class="map-tips">Klik salah satu penanda di peta untuk memilih wilayah.</div>
+      <button class="btn tiny map-story-btn" id="map-story">Cerita Wilayah</button>
+    </div>
+  </section>
+
+  <!-- ===================== HUB ===================== -->
+  <section class="screen" id="scr-hub">
+    <div class="hub-shade"></div>
+    <div class="hub-panel">
+      <div class="hub-kicker" id="hub-kicker">Wilayah I</div>
+      <h2 id="hub-name">—</h2>
+      <p id="hub-desc">—</p>
+      <div class="hub-actions">
+        <button class="btn primary big" id="hub-explore">Jelajahi</button>
+        <button class="btn big" id="hub-boss">Hadapi Penjaga</button>
+        <button class="btn" id="hub-shop">Toko &amp; Istirahat</button>
+        <button class="btn" id="hub-story">Cerita Wilayah</button>
+        <button class="btn" id="hub-back">Kembali ke Peta</button>
+      </div>
+      <div class="hub-status" id="hub-status"></div>
+    </div>
+  </section>
+
+  <!-- ===================== BATTLE ===================== -->
+  <section class="screen" id="scr-battle">
+    <div id="battle-party" class="party-bar"></div>
+    <div id="battle-log" class="battle-log">—</div>
+
+    <div id="enemy-box" class="mon-box enemy">
+      <div class="mon-head"><span id="enemy-name">—</span><span id="enemy-level">Lv —</span></div>
+      <div class="hpbar"><div id="enemy-hp" class="hp-fill"></div></div>
+      <div class="mon-sub"><span id="enemy-hp-text">—/—</span><span id="enemy-status"></span></div>
+    </div>
+
+    <div id="battle-intro" class="battle-intro">
+      <div class="bi-name" id="bi-name">—</div>
+      <div class="bi-sub" id="bi-sub"></div>
+    </div>
+
+    <div id="player-box" class="mon-box player">
+      <div class="mon-head"><span id="player-name">—</span><span id="player-level">Lv —</span></div>
+      <div class="hpbar"><div id="player-hp" class="hp-fill"></div></div>
+      <div class="mon-sub"><span id="player-hp-text">—/—</span><span id="player-status"></span></div>
+    </div>
+
+    <div class="actions">
+      <div class="action-head">
+        <span id="turn-indicator">Pilih gerakan</span>
+        <span id="items-count" class="muted small"></span>
+      </div>
+      <div class="move-grid" id="move-grid"></div>
+      <div class="sub-grid" id="sub-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== MODAL ===================== -->
+  <section class="screen dim" id="scr-modal">
+    <div class="modal" id="modal-content"></div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+  <div id="loading" class="loading">
+    <div class="loading-inner">
+      <div class="seal small">WS</div>
+      <div class="loader-text">Membuka peta roh…</div>
+      <div class="loader-bar"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<script>window.assetUrl = window.assetUrl || function (p) { return p; };</script>
+<script src="assets/sprites.js"></script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
